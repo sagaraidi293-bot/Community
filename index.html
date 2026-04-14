@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Community Wellbeing Hub</title>
+
+<style>
+
+/* BODY */
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #e2e8f0;
+}
+
+/* FRAME */
+.frame {
+  width: 1200px;
+  margin: 30px auto;
+  background: white;
+  box-shadow: 0 0 20px rgba(0,0,0,0.2);
+}
+
+/* NAVBAR */
+header {
+  background: #2c7a7b;
+  padding: 20px;
+}
+
+nav {
+  text-align: center;
+}
+
+nav a {
+  color: white;
+  margin: 0 15px;
+  text-decoration: none;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+nav a:hover {
+  text-decoration: underline;
+}
+
+/* HERO */
+.hero {
+  background: #38b2ac;
+  color: white;
+  text-align: center;
+  padding: 80px;
+}
+
+/* SECTIONS */
+section {
+  padding: 50px;
+  text-align: center;
+}
+
+/* SERVICES */
+.services {
+  display: flex;
+  justify-content: space-around;
+}
+
+.card {
+  background: #f7fafc;
+  padding: 20px;
+  width: 30%;
+  border-radius: 10px;
+}
+
+/* EVENTS */
+.event {
+  background: #e6fffa;
+  padding: 20px;
+  margin: 10px auto;
+  width: 60%;
+}
+
+/* NEWS */
+.news {
+  background: #edf2f7;
+  padding: 20px;
+  margin: 10px auto;
+  width: 60%;
+}
+
+/* FORMS */
+form {
+  width: 400px;
+  margin: auto;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 10px;
+  margin: 10px 0;
+}
+
+button {
+  padding: 10px;
+  background: #2c7a7b;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+/* POPUP */
+.popup {
+  display: none;
+  position: fixed;
+  top: 40%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: white;
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 0 0 20px rgba(0,0,0,0.3);
+}
+
+/* FOOTER */
+footer {
+  background: #2c7a7b;
+  color: white;
+  text-align: center;
+  padding: 15px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="frame">
+
+<header>
+  <nav>
+    <a onclick="scrollToSection('home')">Home</a>
+    <a onclick="scrollToSection('services')">Services</a>
+    <a onclick="scrollToSection('events')">Events</a>
+    <a onclick="scrollToSection('news')">News</a>
+    <a onclick="scrollToSection('booking')">Book</a>
+    <a onclick="scrollToSection('contact')">Contact</a>
+  </nav>
+</header>
+
+<!-- HOME -->
+<div id="home" class="hero">
+  <h1>Community Wellbeing Hub</h1>
+  <p>Supporting your health and wellbeing</p>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <h2>Our Services</h2>
+  <div class="services">
+    <div class="card">
+      <h3>Mental Health</h3>
+      <p>Counselling and support</p>
+    </div>
+    <div class="card">
+      <h3>Physical Activity</h3>
+      <p>Fitness and wellbeing</p>
+    </div>
+    <div class="card">
+      <h3>Family Support</h3>
+      <p>Support for families</p>
+    </div>
+  </div>
+</section>
+
+<!-- EVENTS -->
+<section id="events">
+  <h2>Upcoming Events</h2>
+
+  <div class="event">
+    Yoga Workshop - 25 April<br>
+    <button onclick="scrollToSection('booking')">Book Now</button>
+  </div>
+
+  <div class="event">
+    Wellbeing Seminar - 30 April<br>
+    <button onclick="scrollToSection('booking')">Book Now</button>
+  </div>
+
+</section>
+
+<!-- NEWS -->
+<section id="news">
+  <h2>Community News</h2>
+
+  <div class="news">Local success story: improved wellbeing</div>
+  <div class="news">New fitness programme launched</div>
+
+</section>
+
+<!-- BOOKING -->
+<section id="booking">
+  <h2>Book an Event</h2>
+
+  <form onsubmit="submitBooking(event)">
+    <input required placeholder="Full Name">
+    <input required type="email" placeholder="Email">
+
+    <select>
+      <option>Yoga Workshop</option>
+      <option>Wellbeing Seminar</option>
+    </select>
+
+    <button type="submit">Submit</button>
+  </form>
+
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <h2>Contact Us</h2>
+
+  <form onsubmit="submitContact(event)">
+    <input placeholder="Name">
+    <input type="email" placeholder="Email">
+    <textarea placeholder="Message"></textarea>
+    <button type="submit">Send</button>
+  </form>
+
+</section>
+
+<footer>
+  <p>© 2026 Community Wellbeing Hub</p>
+</footer>
+
+</div>
+
+<!-- POPUP -->
+<div id="popup" class="popup">
+  <p id="popupText"></p>
+  <button onclick="closePopup()">OK</button>
+</div>
+
+<script>
+
+/* SCROLL NAVIGATION */
+function scrollToSection(id){
+  document.getElementById(id).scrollIntoView({
+    behavior: "smooth"
+  });
+}
+
+/* BOOKING */
+function submitBooking(e){
+  e.preventDefault();
+  showPopup("Booking successful!");
+}
+
+/* CONTACT */
+function submitContact(e){
+  e.preventDefault();
+  showPopup("Message sent successfully!");
+}
+
+/* POPUP */
+function showPopup(msg){
+  document.getElementById("popupText").innerText = msg;
+  document.getElementById("popup").style.display = "block";
+}
+
+function closePopup(){
+  document.getElementById("popup").style.display = "none";
+}
+
+</script>
+
+</body>
+</html>
